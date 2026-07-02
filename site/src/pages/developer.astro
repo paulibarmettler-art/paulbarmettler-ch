@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Entwickler — VoiceNutri | Paul Barmettler"
+  description="Über den Entwickler hinter VoiceNutri: Paul Barmettler aus der Schweiz. Kontakt und Hintergrund zur KI-Ernährungs-App."
+>
+  <section class="hero" style="padding:80px 0 56px">
+    <div class="container">
+      <span class="eyebrow">Entwickler</span>
+      <h1>Gebaut in der Schweiz</h1>
+      <p class="lead">VoiceNutri ist ein unabhängiges Produkt von Paul Barmettler.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="prose">
+        <p>VoiceNutri entstand aus einer einfachen Frustration: Ernährungs-Tracking ist zu umständlich. Wer aktiv unterwegs ist — beim Sport, beim Wandern, im Alltag — will nicht bei jeder Mahlzeit tippen und suchen. Also entstand eine App, bei der man einfach spricht.</p>
+        <p>Der Fokus liegt auf einem ruhigen, verständlichen Erlebnis und auf verlässlicher KI-Analyse — nicht auf einem Biohacker-Labor voller Zahlen. Datenschutz ist dabei kein Nachgedanke: Es werden keine Daten verkauft, keine Werbeprofile erstellt und keine Rohaufnahmen von Spracheingaben gespeichert.</p>
+
+        <h2>Kontakt</h2>
+        <p>Fragen, Feedback oder Presseanfragen gehen direkt an den Entwickler:</p>
+        <div class="box"><a href="mailto:paul@barmettler.ch">paul@barmettler.ch</a></div>
+      </div>
+
+      <div class="form" style="margin:40px auto 0">
+        <h3 style="margin-bottom:6px">Nachricht senden</h3>
+        <p style="color:var(--muted);font-size:.9rem">Der Weg per E-Mail ist am schnellsten — dieses Formular ist eine Alternative.</p>
+        <form id="contact-form" novalidate>
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" required maxlength="120" autocomplete="name" />
+          <label for="cf-email">E-Mail</label>
+          <input id="cf-email" name="email" type="email" required autocomplete="email" />
+          <label for="cf-message">Nachricht</label>
+          <textarea id="cf-message" name="message" required maxlength="5000"></textarea>
+          <div style="margin-top:18px"><button type="submit" class="btn btn-primary">Absenden</button></div>
+          <div class="form-status" id="cf-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('cf-status');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'form-status';
+      status.textContent = 'Wird gesendet …';
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        message: form.message.value.trim(),
+      };
+      if (!data.name || !data.email || !data.message) {
+        status.className = 'form-status err';
+        status.textContent = 'Bitte alle Felder ausfüllen.';
+        return;
+      }
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok) {
+          status.className = 'form-status ok';
+          status.textContent = 'Danke! Deine Nachricht ist angekommen.';
+          form.reset();
+        } else {
+          throw new Error('failed');
+        }
+      } catch {
+        status.className = 'form-status err';
+        status.innerHTML = 'Senden fehlgeschlagen. Schreib direkt an <a href="mailto:paul@barmettler.ch">paul@barmettler.ch</a>.';
+      }
+    });
+  </script>
+</Layout>

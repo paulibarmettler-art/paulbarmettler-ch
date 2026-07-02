@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Portiert aus der App (agb.tsx). Anbietername und Kontakt-E-Mail
+// wurden auf die korrekten Werte (Paul Barmettler / paul@barmettler.ch) angepasst.
+const sections = [
+  { title: '1. Geltungsbereich und Vertragspartner', body: '1.1 Diese AGB regeln die Nutzung der App und des Webdienstes «VoiceNutri».\n\n1.2 Vertragspartner ist Paul Barmettler, ansässig in der Schweiz.\n\n1.3 Mit der Registrierung oder Nutzung erklärt sich der Nutzer einverstanden.\n\n1.4 Diese AGB gelten für alle Nutzer (Free, Plus, Pro).' },
+  { title: '2. Leistungsangebot', body: 'VoiceNutri bietet: Sprachbasiertes Mahlzeiten-Logging (Schweizerdeutsch), KI-Nährwertanalyse, Barcode-Scanner, Makro-/Mikronährstoff-Tracking, Streak-System, Medaillen, Wasser-Tracker (Plus), KI-Coach (Pro), Apple Health Integration (iOS).\n\nDer Funktionsumfang kann jederzeit geändert werden. Ein Anspruch auf bestimmte Funktionen besteht nicht.' },
+  { title: '3. Registrierung und Nutzerkonto', body: '3.1 Zur Nutzung ist eine Registrierung mit gültiger E-Mail erforderlich.\n\n3.2 Der Nutzer ist für wahrheitsgemässe Angaben und sichere Zugangsdaten verantwortlich.\n\n3.3 Mindestalter: 16 Jahre.\n\n3.4 Pro Nutzer ein Konto zulässig. Weitergabe von Zugangsdaten untersagt.' },
+  { title: '4. Abonnements und Preise', body: 'Free: Kostenlos, eingeschränkter Funktionsumfang.\nPremium: CHF 12.50/Monat, CHF 30.00/3 Monate oder CHF 70.00/Jahr.\n\nPreisänderungen werden 30 Tage im Voraus angekündigt. Abonnements verlängern sich automatisch, sofern nicht mind. 24h vor Ende der Laufzeit gekündigt wird.' },
+  { title: '5. Widerrufsrecht', body: 'Da es sich um digitale Inhalte handelt, die sofort nach Kauf verfügbar sind, gilt das Widerrufsrecht als erloschen, sofern der Nutzer ausdrücklich zugestimmt hat. Für die Schweiz gilt das OR.' },
+  { title: '6. Medizinischer Disclaimer', body: 'VoiceNutri ist kein Medizinprodukt und ersetzt keine ärztliche oder ernährungsmedizinische Beratung. Alle berechneten Werte (TDEE, Makronährstoffe, Mikronährstoff-Hinweise) sind Schätzwerte auf Basis allgemeiner Richtwerte, keine Diagnose. Der KI-Coach gibt allgemeine Ernährungs-Hinweise, keine medizinische Beratung oder Therapie.\n\nDie Nutzung erfolgt auf eigene Verantwortung. VoiceNutri ist nicht für Personen mit einer Essstörung oder einem gestörten Essverhalten gedacht und ersetzt keine therapeutische Begleitung. Bei gesundheitlichen Beschwerden, in Schwangerschaft/Stillzeit, bei Medikamenteneinnahme oder vor grösseren Ernährungsumstellungen wende dich an eine Ärztin/einen Arzt oder eine Ernährungsberatung.' },
+  { title: '7. KI-Disclaimer', body: 'Die KI-gestützte Lebensmittelerkennung kann Fehler enthalten. Alle Angaben sind Näherungswerte. Der Nutzer ist für die Überprüfung und Verwendung der Daten selbst verantwortlich.' },
+  { title: '8. Apple Health', body: 'Die Nutzung von Apple Health erfordert die ausdrückliche Einwilligung des Nutzers über den iOS-Systemdialog. Gesundheitsdaten werden nur zur Anpassung des Kalorienziels verwendet und nicht an Dritte weitergegeben.' },
+  { title: '9. Datenschutz', body: 'Der Schutz deiner Daten ist uns wichtig. Vollständige Informationen findest du in unserer Datenschutzerklärung.' },
+  { title: '10. Nutzerpflichten', body: 'Verboten sind: Automatisierte Zugriffe, Reverse Engineering, Verbreitung illegaler Inhalte, Nutzung für kommerzielle Zwecke ohne Genehmigung, Umgehung technischer Schutzmassnahmen.\n\nNutzerinhalte (Community): Für von Nutzern erstellte Inhalte (Mahlzeiten-Beiträge, Kommentare, Profilangaben) gilt eine Null-Toleranz-Politik gegenüber anstössigen, beleidigenden, belästigenden, diskriminierenden, sexuellen, gefährlichen oder rechtswidrigen Inhalten sowie missbräuchlichem Verhalten. Mit dem Veröffentlichen bestätigt der Nutzer, dass seine Inhalte diese Regeln einhalten und keine Rechte Dritter verletzen.\n\nDu kannst anstössige Inhalte und Nutzer direkt in der App melden (Beitrag bzw. Kommentar → Melden) und andere Nutzer blockieren. Gemeldete Inhalte werden geprüft und in der Regel innerhalb von 24 Stunden entfernt; missbräuchliche Konten können gesperrt werden. Der Anbieter darf regelverletzende Inhalte ohne Vorankündigung entfernen.' },
+  { title: '11. Geistiges Eigentum', body: 'Alle Inhalte der App (Design, Code, Texte, Grafiken, Markenzeichen) sind urheberrechtlich geschützt und Eigentum von Paul Barmettler, soweit nicht anders angegeben.' },
+  { title: '12. Haftungsbeschränkung', body: 'Der Anbieter haftet nicht für: Unrichtige Nährwertangaben, Datenverlust durch technische Fehler, Schäden durch Nutzung gegen ärztlichen Rat, Schäden durch Drittanbieter-Dienste.\n\nDie Haftung ist auf den im letzten Monat bezahlten Abonnementbetrag beschränkt.' },
+  { title: '13. Verfügbarkeit', body: 'Der Anbieter strebt eine hohe Verfügbarkeit an, garantiert aber keine ununterbrochene Verfügbarkeit. Wartungsarbeiten werden möglichst im Voraus angekündigt.' },
+  { title: '14. Kündigung', body: 'Kostenlose Konten: Jederzeit löschbar.\nAbonnements: Zum Ende des bezahlten Zeitraums. Kündigung über App Store oder schriftlich an paul@barmettler.ch.\n\nBei schwerwiegenden Verstössen kann das Konto sofort gesperrt werden.' },
+  { title: '15. Anwendbares Recht und Gerichtsstand', body: 'Anwendbares Recht: Schweizer Recht (OR, DSG/revDSG). Für Nutzer aus EU/EWR ergänzend EU-Verbraucherrecht. Gerichtsstand: Schweiz.' },
+];
+---
+<Layout title="AGB — VoiceNutri" description="Allgemeine Geschäftsbedingungen von VoiceNutri.">
+  <section class="section">
+    <div class="container prose">
+      <span class="eyebrow">Rechtliches</span>
+      <h1 style="margin-bottom:8px">AGB</h1>
+      <p class="meta">Stand: Juni 2026 · Paul Barmettler · paul@barmettler.ch</p>
+
+      {sections.map((sec) => (
+        <div style="margin-bottom:20px">
+          <h2>{sec.title}</h2>
+          <p>{sec.body}</p>
+        </div>
+      ))}
+
+      <p class="meta" style="margin-top:20px">Paul Barmettler · Schweiz · paul@barmettler.ch</p>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://paulbarmettler.ch/</loc><priority>1.0</priority></url>
+  <url><loc>https://paulbarmettler.ch/features</loc><priority>0.8</priority></url>
+  <url><loc>https://paulbarmettler.ch/reviews</loc><priority>0.6</priority></url>
+  <url><loc>https://paulbarmettler.ch/developer</loc><priority>0.5</priority></url>
+  <url><loc>https://paulbarmettler.ch/datenschutz</loc><priority>0.3</priority></url>
+  <url><loc>https://paulbarmettler.ch/agb</loc><priority>0.3</priority></url>
+  <url><loc>https://paulbarmettler.ch/impressum</loc><priority>0.3</priority></url>
+</urlset>

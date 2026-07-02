@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: Record<string, unknown>;
+  ogImage?: string;
+}
+
+const {
+  title = 'VoiceNutri — KI-Ernährungs-App | Sprich, tracke, optimiere',
+  description = 'VoiceNutri ist die KI-Ernährungs-App die dich versteht. Kalorien tracken per Sprache, KI-Nährwert-Analyse und personalisierte Ziele. Für iOS und Android.',
+  jsonLd,
+  ogImage = '/assets/hero_1.jpg',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, 'https://paulbarmettler.ch').href;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0A0A0A" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VoiceNutri" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, 'https://paulbarmettler.ch').href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="/" class="brand"><span class="brand-dot">V</span> VoiceNutri</a>
+        <nav class="nav-links">
+          <a href="/features">Features</a>
+          <a href="/reviews">Reviews</a>
+          <a href="/developer">Entwickler</a>
+          <a href="/#download" class="btn btn-primary nav-cta">Herunterladen</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col" style="max-width:280px">
+            <a href="/" class="brand" style="margin-bottom:12px"><span class="brand-dot">V</span> VoiceNutri</a>
+            <p style="color:var(--muted); font-size:.9rem">Die KI-Ernährungs-App die dich versteht. Sprich, tracke, optimiere.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Produkt</h4>
+            <a href="/features">Features</a>
+            <a href="/reviews">Reviews</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/#download">Herunterladen</a>
+          </div>
+          <div class="footer-col">
+            <h4>Rechtliches</h4>
+            <a href="/datenschutz">Datenschutz</a>
+            <a href="/agb">AGB</a>
+            <a href="/impressum">Impressum</a>
+          </div>
+          <div class="footer-col">
+            <h4>Kontakt</h4>
+            <a href="mailto:paul@barmettler.ch">paul@barmettler.ch</a>
+            <a href="/developer">Über den Entwickler</a>
+          </div>
+        </div>
+        <div class="container footer-bottom" style="padding-left:0;padding-right:0">
+          <span>© {year} Paul Barmettler · VoiceNutri</span>
+          <span>Made in Switzerland 🇨🇭</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

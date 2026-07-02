@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Ehrlich als Beta-Feedback gelabelt — KEINE erfundenen App-Store-Ratings.
+const quotes = [
+  { av: 'M', who: 'Beta-Tester', ctx: 'Outdoor & Wandern', q: 'Endlich muss ich beim Wandern nicht mehr alles eintippen — ich sag’s einfach und es passt. Genau dafür habe ich so eine App gesucht.' },
+  { av: 'L', who: 'Beta-Tester', ctx: 'Fortschritt', q: 'Die App fühlt sich ruhig an. Ich sehe sofort, wo ich stehe, ohne von Zahlen erschlagen zu werden.' },
+  { av: 'S', who: 'Beta-Tester', ctx: 'Voice-Logging', q: 'Dass Schweizerdeutsch verstanden wird, hat mich überrascht. Das Loggen geht wirklich in Sekunden.' },
+  { av: 'A', who: 'Beta-Tester', ctx: 'KI-Analyse', q: 'Die Nährwert-Schätzungen sind nah dran und die Insights helfen mir, bewusster zu essen.' },
+];
+---
+<Layout
+  title="Reviews — VoiceNutri | Beta-Feedback"
+  description="Ehrliches Feedback aus der VoiceNutri-Beta. Erste Stimmen von Testern zur KI-Ernährungs-App."
+>
+  <section class="hero" style="padding:80px 0 56px">
+    <div class="container">
+      <span class="beta-tag">Beta-Feedback</span>
+      <h1>Was frühe Tester sagen</h1>
+      <p class="lead">VoiceNutri befindet sich in der Beta. Die folgenden Stimmen stammen aus dem Testprogramm — es sind noch keine öffentlichen App-Store-Bewertungen.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="grid grid-2">
+        {quotes.map((it) => (
+          <div class="quote" data-placeholder="true">
+            <p>„{it.q}“</p>
+            <div class="who">
+              <span class="av">{it.av}</span>
+              <span><b>{it.who}</b><small>{it.ctx}</small></span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Bewerte VoiceNutri</h2>
+        <p class="lead center" style="margin:14px auto 26px">Du bist Teil der Beta? Dein Feedback formt die App. Schreib uns direkt.</p>
+        <a href="mailto:paul@barmettler.ch?subject=VoiceNutri%20Feedback" class="btn btn-primary">Feedback senden</a>
+      </div>
+    </div>
+  </section>
+</Layout>

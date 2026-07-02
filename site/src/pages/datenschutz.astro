@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Portiert aus der App (datenschutz.tsx). Anbietername und Kontakt-E-Mail
+// wurden auf die korrekten Werte (Paul Barmettler / paul@barmettler.ch) angepasst.
+const kv = (label: string, value: string) => ({ label, value });
+
+const s1 = [
+  { title: '1.1 Kontodaten', rows: [
+    kv('Was', 'E-Mail-Adresse, Anzeigename, Profilbild (optional)'),
+    kv('Warum', 'Kontoerstellung und Identifikation'),
+    kv('Rechtsgrundlage', 'Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO)'),
+  ]},
+  { title: '1.2 Profil- und Gesundheitszieldaten', rows: [
+    kv('Was', 'Körpergewicht, -grösse, Alter, Geschlecht, Aktivitätslevel, Kalorienziel, Proteinziel'),
+    kv('Warum', 'Berechnung des individuellen Kalorienbedarfs (TDEE)'),
+    kv('Hinweis', 'Diese Daten sind Gesundheitsdaten im Sinne des Datenschutzrechts. Verarbeitung nur mit ausdrücklicher Einwilligung.'),
+  ]},
+  { title: '1.3 Ernährungsprotokolle', rows: [
+    kv('Was', 'Erfasste Mahlzeiten, Mengen, Kalorien, Makro- und Mikronährstoffe, Datum/Uhrzeit'),
+    kv('Warum', 'Kernfunktion der App — Ernährungs-Tracking'),
+  ]},
+  { title: '1.4 Sprachaufnahmen (Eingabe)', rows: [
+    kv('Was', 'Audiodateien deiner Spracheingaben (m4a/mp4)'),
+    kv('Warum', 'Transkription durch OpenAI Whisper (USA) zur Lebensmittelerkennung — nur mit Einwilligung in den Drittland-Transfer, sonst manuelle Suche'),
+    kv('Speicherdauer', 'Eingabe-Audio wird nicht dauerhaft gespeichert — nach der Transkription verworfen (OpenAI: max. 30 Tage).'),
+  ]},
+  { title: '1.4a KI-Coach Sprach-Briefings (nur Premium)', rows: [
+    kv('Was', 'Vom KI-Coach generierte Audio-Briefings — synthetische Sprachausgabe aus deinen Ernährungsdaten, keine Aufnahme deiner Stimme'),
+    kv('Warum', 'Wiederholtes Abspielen deines wöchentlichen Coach-Briefings'),
+    kv('Speicherdauer', 'In deinem Konto gespeichert bis zur Kontolöschung.'),
+  ]},
+  { title: '1.4b Community-Inhalte (Stories & Meal-Posts)', rows: [
+    kv('Was', 'Von dir hochgeladene Fotos/Videos und Bildtexte, die du in der Community teilst'),
+    kv('Warum', 'Anzeige in deinem Profil und je nach Sichtbarkeit (privat / Freunde / öffentlich) im Feed anderer Nutzer'),
+    kv('Moderation & Standort', 'Automatisierte Prüfung auf anstössiges Material vor Veröffentlichung (OpenAI, USA); Standortdaten (EXIF/GPS) werden vor der Speicherung entfernt'),
+    kv('Speicherdauer', 'Bis du den Inhalt oder dein Konto löschst.'),
+  ]},
+  { title: '1.6 Apple Health Daten (optional, iOS)', rows: [
+    kv('Was', 'Schrittzahl, Schlafdaten (nur wenn freigegeben)'),
+    kv('Warum', 'Anpassung des Kalorienziels an Aktivitätslevel'),
+    kv('Hinweis', 'Diese Daten verlassen das Gerät nur in anonymisierter/aggregierter Form.'),
+  ]},
+  { title: '1.7 Technische Daten', rows: [
+    kv('Was', 'Geräteplattform (iOS/Android/Web), App-Version'),
+    kv('Warum', 'Fehlerbehebung und Kompatibilität'),
+    kv('Rechtsgrundlage', 'Berechtigtes Interesse'),
+  ]},
+];
+
+const drittanbieter = [
+  { t: 'Supabase (Datenbank)', p: 'Supabase Inc., Singapur. EU-Hosting (Frankfurt). Datenschutz: supabase.com/privacy' },
+  { t: 'OpenAI (Spracherkennung, KI-Erkennung & Coach)', p: 'OpenAI LLC, San Francisco (USA). Verarbeitet: die Audiodatei der Aufnahme (Transkription, danach gelöscht), den transkribierten Text zur Lebensmittelerkennung sowie aggregierte Ernährungsdaten für die Coaching-Funktion und den vorzulesenden Coaching-Text (Sprachausgabe). Keine Kontaktdaten. Übermittlung in ein Drittland (USA). Speicherung max. 30 Tage zur Missbrauchserkennung. Datenschutz: openai.com/privacy' },
+  { t: 'RevenueCat (Zahlungen)', p: 'RevenueCat Inc., San Francisco. Anonymisierte Kauf-IDs, Abonnementstatus. Datenschutz: revenuecat.com/privacy' },
+];
+---
+<Layout title="Datenschutz — VoiceNutri" description="Datenschutzerklärung von VoiceNutri: welche Daten erhoben werden, wofür, und welche Rechte du hast.">
+  <section class="section">
+    <div class="container prose">
+      <span class="eyebrow">Rechtliches</span>
+      <h1 style="margin-bottom:8px">Datenschutz</h1>
+      <p class="meta">Stand: Juni 2026 · Paul Barmettler · paul@barmettler.ch</p>
+
+      <h2>1. Welche Daten wir erheben und warum</h2>
+      {s1.map((sub) => (
+        <div style="margin-bottom:16px">
+          <h3>{sub.title}</h3>
+          {sub.rows.map((r) => (
+            <div class="kv"><b>{r.label}</b><span>{r.value}</span></div>
+          ))}
+        </div>
+      ))}
+      <div style="margin-bottom:16px">
+        <h3>1.5 Barcode-Daten</h3>
+        <p>Gescannte EAN-Codes werden zur Produktsuche verwendet. Kamerabilder werden nicht gespeichert.</p>
+      </div>
+
+      <h2>2. Was wir NICHT tun</h2>
+      <p>• Wir verkaufen keine Daten an Dritte
+• Wir erstellen keine Werbeprofile
+• Wir teilen keine Gesundheitsdaten mit Versicherungen oder Behörden
+• Wir speichern keine Rohaufnahmen von Spracheingaben
+• Wir verfolgen keine Nutzer über die App hinaus</p>
+
+      <h2>3. Drittanbieter</h2>
+      {drittanbieter.map((d) => (
+        <div style="margin-bottom:12px"><h3>{d.t}</h3><p>{d.p}</p></div>
+      ))}
+
+      <h2>4. Datenspeicherung und Löschung</h2>
+      <p>Kontodaten und Ernährungsprotokolle: bis zur Kontolöschung
+Sprachaufnahmen (Eingabe): nicht gespeichert
+KI-Coach Sprach-Briefings & Community-Fotos/Videos: bis zur Kontolöschung
+Apple Health: nur lokal auf dem Gerät
+Zahlungsdaten: gemäss OR 958c (10 Jahre)
+Technische Logs: 90 Tage</p>
+      <div class="box">Kontolöschung: Auf Anfrage werden alle personenbezogenen Daten innerhalb von 30 Tagen vollständig gelöscht. Anfragen an: <a href="mailto:paul@barmettler.ch">paul@barmettler.ch</a></div>
+
+      <h2>5. Deine Rechte</h2>
+      <p>• Auskunft
+• Berichtigung
+• Löschung («Recht auf Vergessenwerden»)
+• Einschränkung der Verarbeitung
+• Datenportabilität
+• Widerspruch
+• Widerruf der Einwilligung (jederzeit)</p>
+      <p>Anfragen: paul@barmettler.ch — Antwort innerhalb von 30 Tagen.</p>
+      <p>Du hast das Recht, dich beim EDÖB zu beschweren.</p>
+
+      <h2>6. Datensicherheit</h2>
+      <p>• Verschlüsselte Übertragung (TLS/HTTPS)
+• Zugriffskontrollen (Row Level Security via Supabase)
+• Keine Passwörter im Klartext
+• Regelmässige Sicherheitsupdates</p>
+
+      <h2>7. Kinder</h2>
+      <p>VoiceNutri ist nicht für Kinder unter 16 Jahren bestimmt. Daten von Personen unter 16 Jahren werden unverzüglich gelöscht.</p>
+
+      <h2>8. Änderungen</h2>
+      <p>Bei wesentlichen Änderungen informieren wir per E-Mail mindestens 14 Tage im Voraus.</p>
+
+      <h2>9. Anwendbares Recht</h2>
+      <p>Schweizerisches revDSG/nDSG (seit 1. September 2023). Für EU-Nutzer ergänzend die DSGVO.</p>
+
+      <p class="meta" style="margin-top:28px">Paul Barmettler · Schweiz · paul@barmettler.ch</p>
+    </div>
+  </section>
+</Layout>

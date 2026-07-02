@@ -1,0 +1,11 @@
+**/node_modules
+site/dist
+assets-src
+gen_images.sh
+gen_images.log
+BRIEF.md
+.git
+__pycache__
+*.pyc
+.DS_Store
+.planning

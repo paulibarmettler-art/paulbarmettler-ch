@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'VoiceNutri',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'iOS, Android',
+  description: 'KI-Ernährungs-App: Kalorien und Nährwerte per Sprache tracken. Sprich, tracke, optimiere.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CHF' },
+  author: { '@type': 'Person', name: 'Paul Barmettler' },
+};
+
+const features = [
+  { ic: '🎙️', t: 'Sprach-Eingabe', d: 'Sag einfach „Hähnchen mit Reis“ und VoiceNutri loggt es. Kein Tippen, kein Suchen — auch auf Schweizerdeutsch.' },
+  { ic: '🧠', t: 'KI-Analyse', d: 'Personalisierte Insights zu deiner Ernährung. Kalorien, Makros und Mikronährstoffe automatisch erkannt.' },
+  { ic: '🎯', t: 'Fortschritt', d: 'Ziele setzen, erreichen, feiern. Dein individueller Kalorienbedarf und dein Fortschritt auf einen Blick.' },
+];
+
+const faqs = [
+  { q: 'Wie funktioniert die Spracheingabe?', a: 'Du tippst auf den Mikrofon-Button und sagst, was du gegessen hast — zum Beispiel „Hähnchen mit Reis und Salat“. VoiceNutri transkribiert deine Aufnahme, erkennt die Lebensmittel und berechnet die Nährwerte automatisch. Schweizerdeutsch wird verstanden.' },
+  { q: 'Ist VoiceNutri kostenlos?', a: 'Ja. Das Kern-Erlebnis — Voice-Logging, Makro- und Mikronährstoff-Tracking, Ziele und Fortschritt — ist kostenlos. Der optionale KI-Coach mit wöchentlichen Voice-Briefings ist als Premium-Abo erhältlich.' },
+  { q: 'Wie steht es um den Datenschutz?', a: 'Deine Gesundheitsdaten werden nur mit deiner ausdrücklichen Einwilligung verarbeitet. Wir verkaufen keine Daten, erstellen keine Werbeprofile und speichern keine Rohaufnahmen deiner Spracheingaben. Details in der Datenschutzerklärung.' },
+  { q: 'Funktioniert die App offline?', a: 'Das Loggen per Sprache und die KI-Analyse benötigen eine Internetverbindung, da die Transkription und Nährwert-Erkennung serverseitig laufen. Deine bereits erfassten Daten kannst du jederzeit ansehen.' },
+  { q: 'Welche Sprachen werden unterstützt?', a: 'VoiceNutri ist auf Deutsch — inklusive Schweizerdeutsch — optimiert. Die App-Oberfläche ist durchgehend deutschsprachig.' },
+  { q: 'Für welche Plattformen gibt es VoiceNutri?', a: 'VoiceNutri erscheint für iOS und Android. Die Store-Links folgen zum Launch.' },
+];
+---
+<Layout jsonLd={jsonLd}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">KI-Ernährungs-App</span>
+        <h1>Erreiche deine Ziele — <span class="grad">mit VoiceNutri</span></h1>
+        <p class="lead">Die KI-Ernährungs-App die dich versteht. Sprich, tracke, optimiere.</p>
+        <div class="hero-actions">
+          <a href="#download" class="btn btn-primary">Jetzt herunterladen</a>
+          <a href="/features" class="btn btn-ghost">Features ansehen</a>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="phone-pill"></div>
+          <div class="phone-card" style="display:flex;justify-content:space-between;align-items:center">
+            <span style="color:var(--muted);font-size:.75rem">Heute</span>
+            <span style="color:var(--green-text);font-weight:700">1 840 kcal</span>
+          </div>
+          <div class="phone-mic">🎙️</div>
+          <div class="phone-card">
+            <div style="font-size:.8rem;color:var(--text-secondary);margin-bottom:8px">„Hähnchen mit Reis“</div>
+            <div class="phone-bar"><span style="width:72%"></span></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <div class="phone-card" style="flex:1;text-align:center"><div style="color:#ef4444;font-weight:700">42g</div><small style="color:var(--dim)">Protein</small></div>
+            <div class="phone-card" style="flex:1;text-align:center"><div style="color:#3b82f6;font-weight:700">58g</div><small style="color:var(--dim)">Carbs</small></div>
+            <div class="phone-card" style="flex:1;text-align:center"><div style="color:#f59e0b;font-weight:700">12g</div><small style="color:var(--dim)">Fett</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES TEASER -->
+  <section class="section">
+    <div class="container">
+      <div class="center" style="margin-bottom:48px">
+        <span class="eyebrow">So einfach</span>
+        <h2>Tracking, das sich nicht wie Tracking anfühlt</h2>
+      </div>
+      <div class="grid grid-3">
+        {features.map((f) => (
+          <div class="card">
+            <div class="ic">{f.ic}</div>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="center" style="margin-top:36px">
+        <a href="/features" class="btn btn-ghost">Alle Features im Detail →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="center" style="margin-bottom:40px">
+        <span class="eyebrow">Ein Blick hinein</span>
+        <h2>Klar. Ruhig. Sofort verständlich.</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="media-frame" style="min-height:300px;background-image:linear-gradient(160deg,rgba(10,10,10,0.15),rgba(10,10,10,0.5)),url('/assets/lifestyle_1.jpg')"></div>
+        <div class="media-frame media-hero" style="min-height:300px"></div>
+        <div class="media-frame" style="min-height:300px;background-image:linear-gradient(160deg,rgba(10,10,10,0.15),rgba(10,10,10,0.5)),url('/assets/lifestyle_2.jpg')"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="cta-band">
+        <span class="eyebrow">Verfügbar für iOS & Android</span>
+        <h2>Lade VoiceNutri herunter</h2>
+        <p class="lead center" style="margin:14px auto 28px">Starte kostenlos. Sprich deine erste Mahlzeit in unter fünf Sekunden.</p>
+        <div class="badges" style="justify-content:center">
+          <a class="store-badge" href="#" data-placeholder="true" aria-label="Im App Store laden">
+            <span style="font-size:1.5rem"></span>
+            <span><small>Laden im</small><strong>App Store</strong></span>
+          </a>
+          <a class="store-badge" href="#" data-placeholder="true" aria-label="Bei Google Play">
+            <span style="font-size:1.5rem">▶</span>
+            <span><small>JETZT BEI</small><strong>Google Play</strong></span>
+          </a>
+        </div>
+        <p class="placeholder-note">Store-Links folgen zum Launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS TEASER -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="center" style="margin-bottom:40px">
+        <span class="eyebrow">Aus der Beta</span>
+        <h2>Erste Stimmen von Testern</h2>
+      </div>
+      <div class="grid grid-2" style="max-width:840px;margin:0 auto">
+        <div class="quote" data-placeholder="true">
+          <p>„Endlich muss ich beim Wandern nicht mehr alles eintippen — ich sag's einfach und es passt.“</p>
+          <div class="who"><span class="av">M</span><span><b>Beta-Tester</b><small>Voice-Logging</small></span></div>
+        </div>
+        <div class="quote" data-placeholder="true">
+          <p>„Die App fühlt sich ruhig an. Ich sehe sofort, wo ich stehe, ohne von Zahlen erschlagen zu werden.“</p>
+          <div class="who"><span class="av">L</span><span><b>Beta-Tester</b><small>Fortschritt</small></span></div>
+        </div>
+      </div>
+      <div class="center" style="margin-top:32px">
+        <a href="/reviews" class="btn btn-ghost">Mehr Beta-Feedback →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="center" style="margin-bottom:44px">
+        <span class="eyebrow">Fragen & Antworten</span>
+        <h2>Häufige Fragen</h2>
+      </div>
+      <div class="faq" style="max-width:780px;margin:0 auto">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const blocks = [
+  {
+    ic: '🎙️', t: 'Sprach-Eingabe',
+    d: 'Sag, was du gegessen hast — VoiceNutri hört zu, transkribiert und erkennt die Lebensmittel. Kein Formular, keine endlose Suche. Optimiert für Deutsch inklusive Schweizerdeutsch.',
+    points: ['Loggen in unter 5 Sekunden', 'Mehrere Lebensmittel in einem Satz', 'Freihändig unterwegs nutzbar'],
+  },
+  {
+    ic: '🧠', t: 'KI-Nährwert-Analyse',
+    d: 'Aus deiner Spracheingabe berechnet die KI Kalorien, Makro- und Mikronährstoffe. Du bekommst verständliche Insights statt roher Zahlen.',
+    points: ['Automatische Makro-Aufschlüsselung', 'Mikronährstoff-Hinweise', 'Näherungswerte, klar als solche gekennzeichnet'],
+  },
+  {
+    ic: '🎯', t: 'Ziele & Fortschritt',
+    d: 'VoiceNutri berechnet deinen individuellen Kalorienbedarf (TDEE) und begleitet dich auf dem Weg zu deinem Ziel — mit klaren Fortschritts-Ansichten.',
+    points: ['Individueller Kalorienbedarf', 'Tages- und Verlaufsansicht', 'Ziele setzen, erreichen, feiern'],
+  },
+  {
+    ic: '📊', t: 'Personalisierte Insights',
+    d: 'Verstehe deine Ernährung über die Zeit. VoiceNutri zeigt Muster und hilft dir, bewusstere Entscheidungen zu treffen.',
+    points: ['Trends über Tage und Wochen', 'Fokus auf das Wesentliche', 'Ruhiges, aufgeräumtes Design'],
+  },
+];
+---
+<Layout
+  title="Features — VoiceNutri | Kalorien tracken per Sprache"
+  description="Alle Funktionen von VoiceNutri: Sprach-Eingabe, KI-Nährwert-Analyse, individuelle Ziele und personalisierte Insights. Das Ernährungstagebuch, das dich versteht."
+>
+  <section class="hero" style="padding:80px 0 56px">
+    <div class="container">
+      <span class="eyebrow">Features</span>
+      <h1>Alles, was du zum Tracken brauchst</h1>
+      <p class="lead">VoiceNutri konzentriert sich auf das, was zählt: schnelles Loggen per Sprache, verlässliche KI-Analyse und Ziele, die zu deinem Leben passen.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="grid grid-2">
+        {blocks.map((b) => (
+          <div class="card">
+            <div class="ic">{b.ic}</div>
+            <h3>{b.t}</h3>
+            <p style="margin-bottom:16px">{b.d}</p>
+            <ul style="list-style:none;display:grid;gap:8px">
+              {b.points.map((p) => (
+                <li style="color:var(--text-secondary);font-size:.92rem;display:flex;gap:10px;align-items:flex-start">
+                  <span style="color:var(--green-text)">✓</span><span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Bereit, es auszuprobieren?</h2>
+        <p class="lead center" style="margin:14px auto 26px">Kostenlos starten — deine erste Mahlzeit ist nur einen Satz entfernt.</p>
+        <a href="/#download" class="btn btn-primary">Jetzt herunterladen</a>
+      </div>
+    </div>
+  </section>
+</Layout>

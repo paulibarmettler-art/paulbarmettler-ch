@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="de"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Entwickler — VoiceNutri | Paul Barmettler</title><meta name="description" content="Über den Entwickler hinter VoiceNutri: Paul Barmettler aus der Schweiz. Kontakt und Hintergrund zur KI-Ernährungs-App."><link rel="canonical" href="https://paulbarmettler.ch/developer/"><meta name="theme-color" content="#0A0A0A"><meta property="og:type" content="website"><meta property="og:site_name" content="VoiceNutri"><meta property="og:title" content="Entwickler — VoiceNutri | Paul Barmettler"><meta property="og:description" content="Über den Entwickler hinter VoiceNutri: Paul Barmettler aus der Schweiz. Kontakt und Hintergrund zur KI-Ernährungs-App."><meta property="og:url" content="https://paulbarmettler.ch/developer/"><meta property="og:image" content="https://paulbarmettler.ch/assets/hero_1.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Entwickler — VoiceNutri | Paul Barmettler"><meta name="twitter:description" content="Über den Entwickler hinter VoiceNutri: Paul Barmettler aus der Schweiz. Kontakt und Hintergrund zur KI-Ernährungs-App."><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/_astro/agb.Ciwu_zFm.css"></head> <body> <header class="nav"> <div class="container nav-inner"> <a href="/" class="brand"><span class="brand-dot">V</span> VoiceNutri</a> <nav class="nav-links"> <a href="/features">Features</a> <a href="/reviews">Reviews</a> <a href="/developer">Entwickler</a> <a href="/#download" class="btn btn-primary nav-cta">Herunterladen</a> </nav> </div> </header> <main>  <section class="hero" style="padding:80px 0 56px"> <div class="container"> <span class="eyebrow">Entwickler</span> <h1>Gebaut in der Schweiz</h1> <p class="lead">VoiceNutri ist ein unabhängiges Produkt von Paul Barmettler.</p> </div> </section> <section class="section-tight"> <div class="container"> <div class="prose"> <p>VoiceNutri entstand aus einer einfachen Frustration: Ernährungs-Tracking ist zu umständlich. Wer aktiv unterwegs ist — beim Sport, beim Wandern, im Alltag — will nicht bei jeder Mahlzeit tippen und suchen. Also entstand eine App, bei der man einfach spricht.</p> <p>Der Fokus liegt auf einem ruhigen, verständlichen Erlebnis und auf verlässlicher KI-Analyse — nicht auf einem Biohacker-Labor voller Zahlen. Datenschutz ist dabei kein Nachgedanke: Es werden keine Daten verkauft, keine Werbeprofile erstellt und keine Rohaufnahmen von Spracheingaben gespeichert.</p> <h2>Kontakt</h2> <p>Fragen, Feedback oder Presseanfragen gehen direkt an den Entwickler:</p> <div class="box"><a href="mailto:paul@barmettler.ch">paul@barmettler.ch</a></div> </div> <div class="form" style="margin:40px auto 0"> <h3 style="margin-bottom:6px">Nachricht senden</h3> <p style="color:var(--muted);font-size:.9rem">Der Weg per E-Mail ist am schnellsten — dieses Formular ist eine Alternative.</p> <form id="contact-form" novalidate> <label for="cf-name">Name</label> <input id="cf-name" name="name" type="text" required maxlength="120" autocomplete="name"> <label for="cf-email">E-Mail</label> <input id="cf-email" name="email" type="email" required autocomplete="email"> <label for="cf-message">Nachricht</label> <textarea id="cf-message" name="message" required maxlength="5000"></textarea> <div style="margin-top:18px"><button type="submit" class="btn btn-primary">Absenden</button></div> <div class="form-status" id="cf-status" role="status" aria-live="polite"></div> </form> </div> </div> </section> <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('cf-status');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'form-status';
+      status.textContent = 'Wird gesendet …';
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        message: form.message.value.trim(),
+      };
+      if (!data.name || !data.email || !data.message) {
+        status.className = 'form-status err';
+        status.textContent = 'Bitte alle Felder ausfüllen.';
+        return;
+      }
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok) {
+          status.className = 'form-status ok';
+          status.textContent = 'Danke! Deine Nachricht ist angekommen.';
+          form.reset();
+        } else {
+          throw new Error('failed');
+        }
+      } catch {
+        status.className = 'form-status err';
+        status.innerHTML = 'Senden fehlgeschlagen. Schreib direkt an <a href="mailto:paul@barmettler.ch">paul@barmettler.ch</a>.';
+      }
+    });
+  </script>  </main> <footer class="footer"> <div class="container"> <div class="footer-grid"> <div class="footer-col" style="max-width:280px"> <a href="/" class="brand" style="margin-bottom:12px"><span class="brand-dot">V</span> VoiceNutri</a> <p style="color:var(--muted); font-size:.9rem">Die KI-Ernährungs-App die dich versteht. Sprich, tracke, optimiere.</p> </div> <div class="footer-col"> <h4>Produkt</h4> <a href="/features">Features</a> <a href="/reviews">Reviews</a> <a href="/#faq">FAQ</a> <a href="/#download">Herunterladen</a> </div> <div class="footer-col"> <h4>Rechtliches</h4> <a href="/datenschutz">Datenschutz</a> <a href="/agb">AGB</a> <a href="/impressum">Impressum</a> </div> <div class="footer-col"> <h4>Kontakt</h4> <a href="mailto:paul@barmettler.ch">paul@barmettler.ch</a> <a href="/developer">Über den Entwickler</a> </div> </div> <div class="container footer-bottom" style="padding-left:0;padding-right:0"> <span>© 2026 Paul Barmettler · VoiceNutri</span> <span>Made in Switzerland 🇨🇭</span> </div> </div> </footer> </body></html>

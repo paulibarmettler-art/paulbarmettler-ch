@@ -1,0 +1,22 @@
+[
+  {
+    "created_at": "2026-07-02T19:54:20.415681Z",
+    "display_name": "GPT Image 2",
+    "id": "d17b534e-7d09-4905-a0d6-99d7c65fb176",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Fm9id0hKa8xYdV4rS3U13NgBJf/hf_20260702_195420_d17b534e-7d09-4905-a0d6-99d7c65fb176_min.webp",
+    "params": {
+      "aspect_ratio": "4:3",
+      "height": 1744,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Person using nutrition app while cooking healthy meal, warm kitchen lighting, authentic lifestyle shot",
+      "quality": "high",
+      "reference_elements": [],
+      "resolution": "2k",
+      "width": 2336
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Fm9id0hKa8xYdV4rS3U13NgBJf/hf_20260702_195420_d17b534e-7d09-4905-a0d6-99d7c65fb176.png",
+    "status": "completed"
+  }
+]

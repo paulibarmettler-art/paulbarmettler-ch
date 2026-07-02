@@ -1,0 +1,30 @@
+# VoiceNutri — KI-Ernährungs-App
+
+Sprich. Tracke. Optimiere.
+
+VoiceNutri ist eine KI-gestützte Ernährungs-App für iOS und Android. Statt Mahlzeiten
+mühsam zu tippen, sprichst du einfach — "Hähnchen mit Reis" — und VoiceNutri erkennt das
+Lebensmittel, analysiert die Nährwerte und trackt deinen Fortschritt.
+
+## Entwickler
+Paul Barmettler (Schweiz)
+
+## Plattformen
+iOS, Android
+
+## Preis
+Kostenlos mit In-App-Käufen (Premium: KI-Coach)
+
+## Kern-Features
+- Sprach-Eingabe: Mahlzeiten per Stimme loggen, auch auf Schweizerdeutsch
+- KI-Nährwert-Analyse: automatische Kalorien-, Makro- und Mikronährstoff-Erkennung
+- Personalisierte Ziele: individueller Kalorienbedarf (TDEE), Fortschritts-Insights
+
+## Links
+- Website: https://paulbarmettler.ch
+- Datenschutz: https://paulbarmettler.ch/datenschutz
+- App Store: [folgt]
+- Google Play: [folgt]
+
+## Kontakt
+paul@barmettler.ch
